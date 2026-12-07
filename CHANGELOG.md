@@ -2,6 +2,9 @@
 
 Format: Version MAJOR.MINOR.yyyymmddhhmm (Bangkok time). Timestamps of 1.0 and 1.1 are approximate.
 
+## Version 1.8.202612072009
+- Fixed date and time fields overflowing the screen on iPhone/iPad Safari (new-entry form and import form).
+
 ## Version 1.7.202612072003
 - Default Gemini model is now gemini-3.5-flash-lite (the model name can still be overridden per device in My AI key).
 
