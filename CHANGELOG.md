@@ -2,6 +2,10 @@
 
 Format: Version MAJOR.MINOR.yyyymmddhhmm (Bangkok time). Timestamps of 1.0 and 1.1 are approximate.
 
+## Version 1.6.202612071958
+- App logo can be uploaded in System settings (crop and zoom). It shows next to the app title and is used for the browser tab icon and the iPhone/iPad home-screen icon.
+- Download buttons export the logo as icon-192.png and icon-512.png so the owner can replace the files in the GitHub icons folder (needed for the installed icon on Android and desktop).
+
 ## Version 1.5.202612071950
 - Cleaner schedule cards: the "Background" button is replaced by a three-dot menu (top right of your own card) with Change background, My profile and View as someone else; the city chip is now plain dim text.
 
