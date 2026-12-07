@@ -272,6 +272,7 @@ textarea{min-height:110px;resize:vertical}
 .sheet-x{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:50%;border:0;background:color-mix(in srgb,var(--ink) 7%,transparent);color:var(--ink);font-size:1.25rem;line-height:1;display:flex;align-items:center;justify-content:center;z-index:2}
 .sheet-x:hover{background:color-mix(in srgb,var(--ink) 14%,transparent)}
 .sheet h2{padding-right:48px}
+.sticky-save{position:sticky;bottom:-24px;z-index:6;background:var(--card);margin:12px -16px -24px;padding:10px 16px 18px;border-top:1px solid var(--line)}
 *{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--ink) 28%,transparent) transparent}
 ::-webkit-scrollbar{width:12px;height:12px}
 ::-webkit-scrollbar-track{background:transparent}
@@ -358,7 +359,7 @@ body.glass .card,body.glass #board{-webkit-backdrop-filter:blur(12px);backdrop-f
 <script>
 (function(){
 'use strict';
-var LANG='th';
+var LANG='en';
 var TH_DATES={WD:['อา','จ','อ','พ','พฤ','ศ','ส'],WDF:['อาทิตย์','จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์','เสาร์'],MO:['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'],MOS:['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.']};
 var EN_DATES={WD:['Su','Mo','Tu','We','Th','Fr','Sa'],WDF:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],MO:['January','February','March','April','May','June','July','August','September','October','November','December'],MOS:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']};
 var WD=['อา','จ','อ','พ','พฤ','ศ','ส'];
@@ -532,7 +533,7 @@ Object.assign(EN_TXT,{"ดูในมุมมองคนอื่น": "View 
 Object.assign(EN_TXT,{"จัดการระบบ": "System admin", "บัญชีนี้ใช้ตั้งค่าระบบและเชิญสมาชิกเท่านั้น ไม่มีตารางหรือไดอารี่ และเปิดดูข้อมูลของคนอื่นไม่ได้": "This account is only for system settings and inviting members. It has no schedule or diary and cannot view other people's data", "บัญชีจัดการระบบ": "System admin account", "ตั้งค่าระบบและสมาชิก": "System settings and members", "คนที่เคยเข้าสู่ระบบ": "People who have signed in", "ยังไม่มี": "None yet", "ดูรายชื่อคนที่เคยเข้าสู่ระบบได้ที่หน้าหลักของบัญชีนี้": "See who has signed in on this account's main page"});
 var EN_FRAG=[["รายการถัดไป: ","Next: "],["⚠ เวลาซ้อนกับ ","⚠ Overlaps with "],["ตอนนี้ว่าง · รายการถัดไป ","Free now · next "],["เลือกแล้ว ", "Selected "], ["กำลังนำเข้า ", "Importing "], ["ตรวจรายการก่อนนำเข้า ", "Review before import: "], ["ลบรายการที่นำเข้า ", "Delete imported items "], ["ลบเฉพาะวัน ", "Delete only "], ["ยกเลิกเฉพาะวัน ", "Cancel only "], ["จะแทนที่รายการที่เคยนำเข้าในช่วง ", "Will replace earlier imports in "], ["ลบ ", "Delete "], ["ตอนนี้: ", "Now: "], ["ไดอารี่ · ", "Diary · "], ["ชื่อประเภทซ้ำกัน: ", "Duplicate type name: "], ["แคปทีละสัปดาห์หรือทีละวันจะอ่านแม่นกว่าทั้งเดือน ได้สูงสุด ", "Weekly or daily screenshots read better than a whole month. Up to "]];
 function tr(s){
-  if(LANG!=='en'||typeof s!=='string'||!/[\u0e00-\u0e7f]/.test(s))return s;
+  if(LANG!=='en'||typeof s!=='string'||typeof EN_TXT==='undefined'||!EN_TXT||!/[\u0e00-\u0e7f]/.test(s))return s;
   var t=s.trim();if(!t)return s;
   var i=s.indexOf(t),lead=s.slice(0,i),trail=s.slice(i+t.length);
   if(Object.prototype.hasOwnProperty.call(EN_TXT,t))return lead+EN_TXT[t]+trail;
@@ -1205,13 +1206,12 @@ function openProfile(first){
     h('div',{class:'field'},h('span',{class:'lab'},'พื้นหลังหน้าจอของฉัน (ตั้งเองได้ ใช้ทุกเครื่องของคุณ)'),makeAppBgEditor(F.appBg,err,true)),
     langField(),
     h('div',{class:'field'},h('span',{class:'lab'},'ธีมสีของฉัน (คนอื่นจะเห็นธีมนี้ตอนดูส่วนของฉัน)'),paletteGrid(),transpField()));
-  var actions=h('div',{class:'row-actions'});
+  var actions=h('div',{class:'row-actions sticky-save'});
   actions.append(h('button',{type:'button',class:'btn primary',onclick:async function(){
     if(!F.name.trim()){err.textContent='ใส่ชื่อก่อน';return;}
     try{S.busy=true;await S.db.doc('people/'+S.uid).set({name:F.name.trim(),color:F.color,city:(F.city||'').trim(),bg:F.bgKind==='image'?(F.bg||''):'',bgKind:F.bgKind,bgA:F.bgA,bgB:F.bgB,appBg:cleanAppBg(F.appBg),theme:{palette:curPalette,transp:TRANSP}});closeSheet();toast('บันทึกแล้ว');}catch(e){writeFail(e)}S.busy=false;
   }},'บันทึก'));
   if(!first)actions.append(h('button',{type:'button',class:'btn',onclick:closeSheet},'ปิด'));
-  body.append(err,actions);
   if(!first){
     body.append(h('hr',{class:'sep'}),h('div',{class:'field'},h('span',{class:'lab'},'ข้อมูลของฉัน'),
       h('div',{class:'row-actions'},
@@ -1223,6 +1223,7 @@ function openProfile(first){
     h('div',{class:'field'},h('span',{class:'lab'},'บัญชีและตัวช่วย AI'),
       h('div',{class:'row-actions'},aiBtn(),S.preview?null:h('button',{type:'button',class:'btn small',onclick:function(){closeSheet();openViewAs()}},'ดูในมุมมองคนอื่น'),h('button',{type:'button',class:'btn small',onclick:function(){var P=window.platform;if(P&&P.signOut)P.signOut().then(function(){location.reload()})}},'ออกจากระบบ'))));
   }
+  body.append(err,actions);
   openSheet(first?'ยินดีต้อนรับ':'โปรไฟล์ของฉัน',body);
 }
 async function exportMine(){
@@ -1720,7 +1721,7 @@ function openSettings(){
       members,
       h('p',{class:'muted'},'คนที่ได้รับเชิญแต่ยังไม่เปิดหน้านี้และตั้งชื่อ จะยังไม่ขึ้นในรายการ'),
       err,
-      h('div',{class:'row-actions'},
+      h('div',{class:'row-actions sticky-save'},
         h('button',{type:'button',class:'btn primary',onclick:save},'บันทึกการตั้งค่า'),
         h('button',{type:'button',class:'btn',onclick:closeSheet},'ปิด'),
         h('button',{type:'button',class:'btn small danger',id:'cfgReset',onclick:reset},'คืนค่าเริ่มต้น')));
@@ -1946,10 +1947,11 @@ function checkReminders(){
 setInterval(checkReminders,15000);
 
 /* ---------- boot ---------- */
-try{var _l=localStorage.getItem('lang');if(_l==='en')LANG='en'}catch(e){}
-if(LANG==='en'){var _D=EN_DATES;WD=_D.WD;WDF=_D.WDF;MO=_D.MO;MOS=_D.MOS;document.documentElement.lang='en'}
+try{var _l=localStorage.getItem('lang');if(_l==='th')LANG='th'}catch(e){}
+if(LANG==='en'){document.title='Our Schedule';var _D=EN_DATES;WD=_D.WD;WDF=_D.WDF;MO=_D.MO;MOS=_D.MOS;document.documentElement.lang='en'}
 drawTabs();
 renderAll();
+try{applyConfig(null)}catch(e){}
 startLocalizer();localize(document.body);
 (async function boot(){
   try{
