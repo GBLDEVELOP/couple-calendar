@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#14233B">
-<meta name="app-version" content="1.9.202612101822">
+<meta name="app-version" content="1.11.202612101842">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
@@ -68,13 +68,14 @@ body[data-tab="today"] [data-t="today"],body[data-tab="cal"] [data-t="cal"],body
 /* header */
 .top{position:sticky;top:0;z-index:6;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin:0 calc(-1*max(16px,env(safe-area-inset-left)));padding:max(12px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 10px max(16px,env(safe-area-inset-left));background:color-mix(in srgb,var(--paper) 90%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 @media (min-width:900px){.top{position:static;margin:0;padding:max(16px,env(safe-area-inset-top)) 0 4px;background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}}
-.top h1{margin:0;font-size:clamp(1.25rem,5.6vw,1.6rem);line-height:1.2;font-weight:700;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top h1{margin:0;font-size:clamp(1.15rem,5.2vw,1.6rem);line-height:1.2;font-weight:700;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .top p{margin:2px 0 0;color:var(--muted);font-size:.95rem}
-.top-r{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end;flex:0 0 auto;max-width:none}
-@media (max-width:520px){.top-r{flex-direction:column;align-items:flex-end;gap:6px}}
+.top-r{display:flex;gap:8px;align-items:center;flex-wrap:nowrap;justify-content:flex-end;flex:0 0 auto;max-width:none}
+#cfgBtn{width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex:none}
+#cfgBtn[hidden],#pvBtn[hidden]{display:none}
 .me-chip{display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px 6px 10px;border:1px solid var(--line);background:var(--card);border-radius:999px;font-weight:500;max-width:none}
 .me-chip .sw{width:14px;height:14px;border-radius:50%;background:var(--pc);flex:none}
-.me-chip span.nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:min(55vw,260px)}
+.me-chip span.nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:min(40vw,170px)}
 
 .notice{padding:12px 14px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:.95rem}
 .notice.warn{border-color:var(--danger)}
@@ -183,6 +184,16 @@ button.ev:hover{background:var(--paper)}
 .entry{padding:10px 12px;border:1px solid var(--line);border-left:5px solid var(--pc);border-radius:10px;margin-bottom:10px}
 .entry .m{font-size:.85rem;color:var(--muted)}
 .entry p{margin:4px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.diary-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.diary-head h2{margin:0}
+.dnav{display:flex;gap:6px}
+.recent{margin-top:18px;padding-top:12px;border-top:1px solid var(--line)}
+.recent h3{margin:0 0 6px;font-size:.95rem;color:var(--muted);font-weight:600}
+.rec{display:flex;align-items:baseline;gap:8px;width:100%;text-align:left;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);margin-bottom:6px}
+.rec.on{border-color:var(--ink)}
+.rec .rd{flex:none;font-size:.85rem;color:var(--muted)}
+.rec .rm{flex:none;font-size:.8rem;color:var(--muted)}
+.rec .rt{min-width:0;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .entry.saved{border-color:var(--ok);scroll-margin-top:96px}
 .entry.saved .m{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
 .entry.saved .ok{color:var(--ok);font-weight:600}
@@ -190,6 +201,9 @@ button.ev:hover{background:var(--paper)}
 @keyframes savedflash{0%{box-shadow:0 0 0 3px var(--ok)}100%{box-shadow:0 0 0 0 transparent}}
 .entry.saved .row-actions{margin-top:8px}
 .p-diary{margin:8px 0 2px;padding:8px 10px;border-radius:10px;background:rgba(127,127,127,.14);border-left:3px solid var(--pc);color:var(--board-ink);font-size:.92rem;cursor:pointer}
+.p-diary+.p-diary{margin-top:6px}
+.p-more{font-size:.8rem;color:var(--board-dim);text-align:right;margin-top:2px}
+.entry.editing{border-style:dashed}
 .p-diary .pd-m{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;color:var(--board-dim);font-size:.8rem}
 .p-diary p{margin:3px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 textarea,input[type=text],input[type=date],input[type=time]{width:100%;min-height:44px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper)}
@@ -336,7 +350,7 @@ body.glass .card,body.glass #board{-webkit-backdrop-filter:blur(12px);backdrop-f
     </div>
     <div class="top-r">
       <button class="btn small" id="pvBtn" type="button" hidden>ดูมุมมองอื่น</button>
-      <button class="btn small" id="cfgBtn" type="button" hidden>ตั้งค่าระบบ</button>
+      <button class="btn small" id="cfgBtn" type="button" hidden aria-label="ตั้งค่าระบบ" title="ตั้งค่าระบบ"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
       <button class="me-chip" id="meChip" type="button" aria-label="ตั้งค่าโปรไฟล์ของฉัน"><span class="sw"></span><span class="nm">ตั้งค่า</span></button>
     </div>
   </header>
@@ -597,7 +611,7 @@ Object.assign(EN_TXT,{"⚠ ปุ่มนี้ส่งข้อความ�
 Object.assign(EN_TXT,{"โลโก้และไอคอนแอป": "App logo and icon", "ยังไม่มีโลโก้": "No logo yet", "เอาโลโก้ออก": "Remove logo", "ดาวน์โหลดไอคอน 192": "Download icon 192", "ดาวน์โหลดไอคอน 512": "Download icon 512", "สร้างไฟล์ไอคอนไม่สำเร็จ": "Could not create the icon file"});
 Object.assign(EN_TXT,{"เมนู": "Menu", "เมนูการ์ด": "Card menu", "เปลี่ยนพื้นหลังการ์ด": "Change card background"});
 Object.assign(EN_TXT,{"ภาษาที่ใช้พูด / Voice language": "Voice language"});
-Object.assign(EN_TXT,{"บันทึกแล้ว ✓": "Saved ✓", "ส่วนตัว (เฉพาะคุณ)": "Private (only you)", "แชร์ให้เขาเห็น": "Shared with them", "ลบไดอารี่": "Delete diary", "กดอีกครั้งเพื่อลบไดอารี่": "Tap again to delete diary", "ลบไดอารี่แล้ว": "Diary deleted", "ไดอารี่วันนี้": "Today's diary", "กรอกฟอร์มต่อเอง": "Fill in the form myself", "แยกอัตโนมัติไม่ได้ ลองพิมพ์ใหม่ หรือกรอกฟอร์มต่อเอง": "Couldn't parse it. Try rewording, or fill in the form yourself.", "AI ตอบกลับมาในรูปแบบที่อ่านไม่ได้ ลองใหม่อีกครั้ง หรือกรอกฟอร์มต่อเอง": "AI replied in a format that couldn't be read. Try again, or fill in the form yourself."});
+Object.assign(EN_TXT,{"เขียนเพิ่ม": "Write another", "กำลังแก้ไข": "Editing", "อัปเดตไดอารี่": "Update diary", "ยกเลิกแก้ไข": "Cancel edit", "แก้ไข": "Edit", "พิมพ์ไดอารี่ก่อน": "Write something first", "ไดอารี่ล่าสุดของฉัน": "My recent diary entries", "นี่ไม่ใช่ไดอารี่ของวันนี้ จึงไม่ขึ้นที่บอร์ดวันนี้": "This isn't today's diary, so it won't show on the Today board.", "บันทึกแล้ว ✓": "Saved ✓", "ส่วนตัว (เฉพาะคุณ)": "Private (only you)", "แชร์ให้เขาเห็น": "Shared with them", "ลบไดอารี่": "Delete diary", "กดอีกครั้งเพื่อลบไดอารี่": "Tap again to delete diary", "ลบไดอารี่แล้ว": "Diary deleted", "ไดอารี่วันนี้": "Today's diary", "กรอกฟอร์มต่อเอง": "Fill in the form myself", "แยกอัตโนมัติไม่ได้ ลองพิมพ์ใหม่ หรือกรอกฟอร์มต่อเอง": "Couldn't parse it. Try rewording, or fill in the form yourself.", "AI ตอบกลับมาในรูปแบบที่อ่านไม่ได้ ลองใหม่อีกครั้ง หรือกรอกฟอร์มต่อเอง": "AI replied in a format that couldn't be read. Try again, or fill in the form yourself."});
 Object.assign(EN_TXT,{"ผู้ให้บริการไม่ตอบใน 30 วินาที ตรวจอินเทอร์เน็ตแล้วลองใหม่": "The provider did not answer within 30 seconds. Check your internet and try again", "ต่อผู้ให้บริการ AI ไม่ได้หรือตอบช้าเกินไป ลองใหม่หรือเปลี่ยนผู้ให้บริการ": "Could not reach the AI provider or it answered too slowly. Try again or switch provider"});
 Object.assign(EN_TXT,{"ดูในมุมมองคนอื่น": "View as someone else"});
 Object.assign(EN_TXT,{"จัดการระบบ": "System admin", "บัญชีนี้ใช้ตั้งค่าระบบและเชิญสมาชิกเท่านั้น ไม่มีตารางหรือไดอารี่ และเปิดดูข้อมูลของคนอื่นไม่ได้": "This account is only for system settings and inviting members. It has no schedule or diary and cannot view other people's data", "บัญชีจัดการระบบ": "System admin account", "ตั้งค่าระบบและสมาชิก": "System settings and members", "คนที่เคยเข้าสู่ระบบ": "People who have signed in", "ยังไม่มี": "None yet", "ดูรายชื่อคนที่เคยเข้าสู่ระบบได้ที่หน้าหลักของบัญชีนี้": "See who has signed in on this account's main page"});
@@ -722,7 +736,7 @@ async function makeBg(file,W,H,lim){
 }
 function fill(e){e.replaceChildren();for(var i=1;i<arguments.length;i++)add(e,arguments[i]);}
 
-var S={db:null,user:null,sample:null,imgLimits:null,dict:null,dl:null,uid:null,canWrite:true,today:ymd(new Date()),sel:ymd(new Date()),view:'day',
+var S={db:null,user:null,sample:null,imgLimits:null,dict:null,dl:null,uid:null,canWrite:true,today:ymd(new Date()),sel:ymd(new Date()),dsel:ymd(new Date()),view:'day',
   people:{},peopleLoaded:false,cal:{},diary:{},priv:{},subs:{},draft:null,busy:false,fatal:null,stale:false,onboarded:false};
 
 /* ---------- data helpers ---------- */
@@ -821,12 +835,19 @@ function openCardMenu(){
     h('button',{type:'button',class:'btn',onclick:function(){closeSheet();openViewAs()}},'ดูในมุมมองคนอื่น')));
 }
 function todayDiary(uid){
-  var pr=(uid===S.uid&&!S.preview&&S.priv)?S.priv[S.today]:null;
-  var d=pr||stored(uid,S.today);
-  if(!d||!(d.text||d.mood))return null;
-  return h('div',{class:'p-diary',role:'button',tabindex:'0',onclick:function(){S.sel=S.today;renderAll();setTab('diary')}},
-    h('div',{class:'pd-m'},h('span',null,'ไดอารี่วันนี้'),d.mood?h('span',null,String(d.mood).slice(0,20)):null,pr?h('span',{'aria-label':'ส่วนตัว (เฉพาะคุณ)'},'🔒'):null),
-    d.text?h('p',null,String(d.text)):null);
+  var list=entriesOf(uid,S.today,uid===S.uid);
+  if(!list.length)return null;
+  var show=list.slice(0,3);
+  var open=function(){S.dsel=S.today;S.draft=null;renderAll();setTab('diary')};
+  var wrap=h('div',{class:'p-diaries'});
+  show.forEach(function(e,i){
+    var d=e.d;
+    wrap.append(h('div',{class:'p-diary',role:'button',tabindex:'0',onclick:open},
+      h('div',{class:'pd-m'},i===0?h('span',null,'ไดอารี่วันนี้'):null,d.at?h('span',null,hhmm(d.at)):null,d.mood?h('span',null,String(d.mood).slice(0,20)):null,e.priv?h('span',{'aria-label':'ส่วนตัว (เฉพาะคุณ)'},'🔒'):null),
+      d.text?h('p',null,String(d.text)):null));
+  });
+  if(list.length>show.length)wrap.append(h('div',{class:'p-more'},'+'+(list.length-show.length)+' ›'));
+  return wrap;
 }
 function panel(uid){
   var evs=eventsFor(uid,S.today);
@@ -992,90 +1013,132 @@ function renderDay(){
   fill(root,kids);
 }
 
-/* ---------- diary ---------- */
-function stored(uid,date){return (S.diary[uid]||{})[date]}
+/* ---------- diary (many entries per day, each its own document) ---------- */
+function hasD(d){return !!(d&&(d.text||d.mood))}
+function dayOf(id){return String(id).slice(0,10)}
+function hhmm(ms){if(!ms)return '';var d=new Date(ms);return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)}
+function cmpNew(a,b){var x=(b.d.at||0)-(a.d.at||0);return x||(a.id<b.id?1:a.id>b.id?-1:0)}
+function entriesOf(uid,date,withPriv){
+  var out=[],m=S.diary[uid]||{};
+  Object.keys(m).forEach(function(k){if(dayOf(k)===date&&hasD(m[k]))out.push({id:k,d:m[k],priv:false})});
+  if(withPriv&&uid===S.uid&&!S.preview){var pm=S.priv||{};Object.keys(pm).forEach(function(k){if(dayOf(k)===date&&hasD(pm[k]))out.push({id:k,d:pm[k],priv:true})})}
+  return out.sort(cmpNew);
+}
+function putLocal(id,data,priv){
+  if(!S.diary[S.uid])S.diary[S.uid]={};
+  if(!S.priv)S.priv={};
+  if(priv){S.priv[id]=data;delete S.diary[S.uid][id];}else{S.diary[S.uid][id]=data;delete S.priv[id];}
+}
 function syncDraft(){
   if(!S.uid)return;
-  if(S.draft&&S.draft.date===S.sel&&S.draft.dirty)return;
-  var pr=(S.preview?{}:S.priv)[S.sel],pu=stored(S.uid,S.sel),src=pr||pu||{};
-  S.draft={date:S.sel,mood:src.mood||'',text:src.text||'',priv:!!pr,dirty:false};
+  if(S.draft&&S.draft.date===S.dsel&&(S.draft.dirty||S.draft.id))return;
+  S.draft={id:null,date:S.dsel,mood:'',text:'',priv:false,dirty:false,at:0,wasPriv:false};
+}
+function startEdit(e){
+  S.draft={id:e.id,date:S.dsel,mood:e.d.mood||'',text:e.d.text||'',priv:e.priv,dirty:true,at:e.d.at||0,wasPriv:e.priv};
+  renderDiary();
+  var ta=$('diaryText');if(ta){try{ta.focus();ta.scrollIntoView({block:'center',behavior:'smooth'})}catch(x){}}
+}
+function myEntryCard(e){
+  var d=e.d,armed=false,tm=null,can=S.canWrite&&!S.preview;
+  var del=can?h('button',{type:'button',class:'btn small danger',onclick:function(){
+    if(!armed){armed=true;del.textContent='กดอีกครั้งเพื่อลบไดอารี่';clearTimeout(tm);tm=setTimeout(function(){armed=false;del.textContent='ลบไดอารี่'},4000);return;}
+    clearTimeout(tm);deleteDiary(e.id);
+  }},'ลบไดอารี่'):null;
+  var ed=can?h('button',{type:'button',class:'btn small',onclick:function(){startEdit(e)}},'แก้ไข'):null;
+  var fresh=S.justSaved===e.id,editing=S.draft&&S.draft.id===e.id;
+  return h('div',{class:'entry saved'+(fresh?' fresh':'')+(editing?' editing':''),style:'--pc:'+colorOf(S.uid)},
+    h('div',{class:'m'},h('span',{class:'ok'},'บันทึกแล้ว ✓'),d.at?h('span',null,hhmm(d.at)):null,d.mood?h('span',null,String(d.mood).slice(0,20)):null,h('span',null,e.priv?'ส่วนตัว (เฉพาะคุณ)':'แชร์ให้เขาเห็น')),
+    d.text?h('p',null,String(d.text)):null,
+    can?h('div',{class:'row-actions'},ed,del):null);
 }
 function renderDiary(){
   var root=$('diary');
   var ae=document.activeElement;
   if(S.draft&&S.draft.dirty&&ae&&root.contains(ae)&&ae.tagName==='TEXTAREA')return;
   syncDraft();
-  var kids=[h('h2',null,'ไดอารี่ · '+dateShort(S.sel))];
-  var sv=savedDiaryCard();if(sv)kids.push(sv);
+  function goD(n){S.dsel=n;S.draft=null;try{if(document.activeElement&&document.activeElement.blur)document.activeElement.blur()}catch(e){}renderDiary()}
+  var kids=[h('div',{class:'diary-head'},h('h2',null,'ไดอารี่ · '+dateShort(S.dsel)),
+    h('div',{class:'dnav'},
+      h('button',{type:'button',class:'btn small','aria-label':'ก่อนหน้า',onclick:function(){goD(addDays(S.dsel,-1))}},'‹'),
+      S.dsel!==S.today?h('button',{type:'button',class:'btn small',onclick:function(){goD(S.today)}},'วันนี้'):null,
+      h('button',{type:'button',class:'btn small','aria-label':'ถัดไป',onclick:function(){goD(addDays(S.dsel,1))}},'›')))];
+  if(S.dsel!==S.today)kids.push(h('p',{class:'muted',style:'margin:0 0 8px'},'นี่ไม่ใช่ไดอารี่ของวันนี้ จึงไม่ขึ้นที่บอร์ดวันนี้'));
+  var mine=S.uid?entriesOf(S.uid,S.dsel,true):[];
+  mine.forEach(function(e){kids.push(myEntryCard(e))});
   var seen=false;
   peopleList().filter(function(u){return u!==S.uid}).forEach(function(u){
-    var d=stored(u,S.sel);
-    if(d&&(d.text||d.mood)){seen=true;
-      var tu=themeAttrs(u);
-      var en=h('div',{class:'entry'+(tu?' themed':''),style:'--pc:'+colorOf(u)+(tu&&tu.transp?';--sa:'+(100-tu.transp)+'%':'')},h('div',{class:'m'},nameOf(u)+(d.mood?' · '+String(d.mood).slice(0,20):'')),d.text?h('p',null,String(d.text)):null);
+    var tu=themeAttrs(u);
+    entriesOf(u,S.dsel,false).forEach(function(e){
+      seen=true;var d=e.d;
+      var en=h('div',{class:'entry'+(tu?' themed':''),style:'--pc:'+colorOf(u)+(tu&&tu.transp?';--sa:'+(100-tu.transp)+'%':'')},h('div',{class:'m'},nameOf(u)+(d.mood?' · '+String(d.mood).slice(0,20):'')+(d.at?' · '+hhmm(d.at):'')),d.text?h('p',null,String(d.text)):null);
       if(tu&&tu.palette)en.setAttribute('data-palette',tu.palette);
-      kids.push(en);}
+      kids.push(en);
+    });
   });
   if(!seen&&peopleList().length>1)kids.push(h('p',{class:'none'},'อีกฝ่ายยังไม่ได้เขียนไดอารี่วันนี้'));
   if(S.uid&&S.draft){
     var d2=S.draft;
-    kids.push(h('div',{class:'who',style:'--pc:'+colorOf(S.uid)},h('span',{class:'sw'}),'ของฉัน'));
+    kids.push(h('div',{class:'who',style:'--pc:'+colorOf(S.uid)},h('span',{class:'sw'}),d2.id?'กำลังแก้ไข':(mine.length?'เขียนเพิ่ม':'ของฉัน')));
     kids.push(h('div',{class:'mood'},MOODS.map(function(m){
       return h('button',{type:'button','aria-pressed':String(d2.mood===m),disabled:!S.canWrite,onclick:function(){d2.mood=d2.mood===m?'':m;d2.dirty=true;renderDiary()}},m)})));
     kids.push(h('textarea',{id:'diaryText','aria-label':'ไดอารี่วันนี้',placeholder:'วันนี้เป็นยังไงบ้าง',maxlength:'2000',disabled:!S.canWrite,oninput:function(e){d2.text=e.target.value;d2.dirty=true}},''));
     var ta=kids[kids.length-1];ta.value=d2.text;
     kids.push(h('label',{class:'chk'},h('input',{type:'checkbox',id:'diaryPriv',checked:d2.priv?true:null,disabled:!S.canWrite,onchange:function(e){d2.priv=e.target.checked;d2.dirty=true}}),'เก็บเป็นส่วนตัว (เขาไม่เห็น แม้แต่เจ้าของแอป)'));
-    kids.push(h('div',{class:'row-actions'},h('button',{type:'button',class:'btn primary',disabled:!S.canWrite||S.busy,onclick:saveDiary},'บันทึกไดอารี่')));
+    kids.push(h('div',{class:'row-actions'},
+      h('button',{type:'button',class:'btn primary',disabled:!S.canWrite||S.busy,onclick:saveDiary},d2.id?'อัปเดตไดอารี่':'บันทึกไดอารี่'),
+      d2.id?h('button',{type:'button',class:'btn',onclick:function(){S.draft=null;renderDiary()}},'ยกเลิกแก้ไข'):null));
   }
+  var rc=recentDiary();if(rc)kids.push(rc);
   fill(root,kids);
   var cb=$('diaryPriv');if(cb)cb.checked=!!(S.draft&&S.draft.priv);
 }
-function savedDiaryCard(){
+function recentDiary(){
   if(!S.uid)return null;
-  var pr=(S.preview?{}:S.priv)[S.sel],pu=stored(S.uid,S.sel),d=pr||pu;
-  if(!d||!(d.text||d.mood))return null;
-  var armed=false,tm=null;
-  var del=(S.canWrite&&!S.preview)?h('button',{type:'button',class:'btn small danger',onclick:function(){
-    if(!armed){armed=true;del.textContent='กดอีกครั้งเพื่อลบไดอารี่';clearTimeout(tm);tm=setTimeout(function(){armed=false;del.textContent='ลบไดอารี่'},4000);return;}
-    clearTimeout(tm);deleteDiary(S.sel);
-  }},'ลบไดอารี่'):null;
-  var fresh=S.justSaved===S.sel;S.justSaved=null;
-  return h('div',{class:'entry saved'+(fresh?' fresh':''),style:'--pc:'+colorOf(S.uid)},
-    h('div',{class:'m'},h('span',{class:'ok'},'บันทึกแล้ว ✓'),h('span',null,'ของฉัน'),d.mood?h('span',null,String(d.mood).slice(0,20)):null,h('span',null,pr?'ส่วนตัว (เฉพาะคุณ)':'แชร์ให้เขาเห็น')),
-    d.text?h('p',null,String(d.text)):null,
-    del?h('div',{class:'row-actions'},del):null);
+  var all=[],m=S.diary[S.uid]||{};
+  Object.keys(m).forEach(function(k){if(hasD(m[k]))all.push({id:k,d:m[k],priv:false})});
+  if(!S.preview)Object.keys(S.priv||{}).forEach(function(k){if(hasD(S.priv[k]))all.push({id:k,d:S.priv[k],priv:true})});
+  all.sort(function(a,b){var x=dayOf(a.id),y=dayOf(b.id);return x!==y?(x<y?1:-1):cmpNew(a,b)});
+  all=all.slice(0,15);
+  if(!all.length)return null;
+  return h('div',{class:'recent'},h('h3',null,'ไดอารี่ล่าสุดของฉัน'),all.map(function(e){
+    var d=e.d,day=dayOf(e.id);
+    return h('button',{type:'button',class:'rec'+(day===S.dsel?' on':''),onclick:function(){S.dsel=day;S.draft=null;renderDiary();try{window.scrollTo({top:0,behavior:'smooth'})}catch(x){}}},
+      h('span',{class:'rd mono'},dateShort(day)+(d.at?' '+hhmm(d.at):'')),e.priv?h('span',null,'🔒'):null,d.mood?h('span',{class:'rm'},String(d.mood).slice(0,20)):null,h('span',{class:'rt'},String(d.text||'').slice(0,70)));
+  }));
 }
-async function deleteDiary(date){
+async function deleteDiary(id){
   if(S.busy||!S.uid||!S.db)return;
   S.busy=true;
   try{
-    await S.db.doc('diary/'+S.uid+'/days/'+date).delete();
-    await S.db.collection('data/users/'+S.uid).doc('diary-'+date).delete();
-    if(S.diary[S.uid])delete S.diary[S.uid][date];
-    if(S.priv)delete S.priv[date];
-    S.draft=null;toast('ลบไดอารี่แล้ว');
+    await S.db.doc('diary/'+S.uid+'/days/'+id).delete();
+    await S.db.collection('data/users/'+S.uid).doc('diary-'+id).delete();
+    if(S.diary[S.uid])delete S.diary[S.uid][id];
+    if(S.priv)delete S.priv[id];
+    if(S.draft&&S.draft.id===id)S.draft=null;
+    toast('ลบไดอารี่แล้ว');
   }catch(e){writeFail(e)}
   S.busy=false;renderDiary();renderBoard();
 }
 async function saveDiary(){
   var d=S.draft;if(!d||S.busy)return;
+  var text=(d.text||'').trim();
+  if(!text&&!d.mood){toast('พิมพ์ไดอารี่ก่อน');return;}
   S.busy=true;
+  var id=d.id||(d.date+'_'+Date.now());
   try{
-    var data={mood:d.mood||'',text:(d.text||'').trim()};
-    var pub=S.db.doc('diary/'+S.uid+'/days/'+d.date);
-    var pv=S.db.collection('data/users/'+S.uid).doc('diary-'+d.date);
-    if(!data.text&&!data.mood){await pub.delete();await pv.delete();}
-    else if(d.priv){await pv.set(data);await pub.delete();}
-    else{await pub.set(data);await pv.delete();}
-    if(!S.diary[S.uid])S.diary[S.uid]={};
-    if(!S.priv)S.priv={};
-    if(!data.text&&!data.mood){delete S.diary[S.uid][d.date];delete S.priv[d.date];}
-    else if(d.priv){S.priv[d.date]=data;delete S.diary[S.uid][d.date];}
-    else{S.diary[S.uid][d.date]=data;delete S.priv[d.date];}
-    d.dirty=false;S.justSaved=d.date;toast('บันทึกแล้ว');
+    var data={mood:d.mood||'',text:text};
+    var at=d.id?d.at:Date.now();if(at)data.at=at;
+    var pub=S.db.doc('diary/'+S.uid+'/days/'+id);
+    var pv=S.db.collection('data/users/'+S.uid).doc('diary-'+id);
+    if(d.priv){await pv.set(data);if(d.id&&!d.wasPriv)await pub.delete();}
+    else{await pub.set(data);if(d.id&&d.wasPriv)await pv.delete();}
+    putLocal(id,data,d.priv);
+    S.draft=null;S.justSaved=id;setTimeout(function(){if(S.justSaved===id)S.justSaved=null},2500);
+    toast('บันทึกแล้ว');
   }catch(e){writeFail(e)}
   S.busy=false;renderDiary();renderBoard();
-  var svEl=document.querySelector('#diary .entry.saved');
+  var svEl=document.querySelector('#diary .entry.saved.fresh');
   if(svEl&&svEl.scrollIntoView)try{svEl.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(e2){}
 }
 function writeFail(e){
@@ -1348,7 +1411,7 @@ function openProfile(first){
     h('div',{class:'field'},h('span',{class:'lab'},'บัญชีและตัวช่วย AI'),
       h('div',{class:'row-actions'},aiBtn(),S.preview?null:h('button',{type:'button',class:'btn small',onclick:function(){closeSheet();openViewAs()}},'ดูในมุมมองคนอื่น'),h('button',{type:'button',class:'btn small',onclick:function(){var P=window.platform;if(P&&P.signOut)P.signOut().then(function(){location.reload()})}},'ออกจากระบบ'))));
   }
-  if(!first)body.append(h('p',{class:'muted',style:'text-align:center;font-size:.78rem'},'Version 1.9.202612101822'));
+  if(!first)body.append(h('p',{class:'muted',style:'text-align:center;font-size:.78rem'},'Version 1.11.202612101842'));
   body.append(err,actions);
   openSheet(first?'ยินดีต้อนรับ':'โปรไฟล์ของฉัน',body);
 }
@@ -1955,7 +2018,9 @@ var TAB_ICONS={
 var TABS=[{k:'today',t:'วันนี้'},{k:'cal',t:'ปฏิทิน'},{k:'diary',t:'ไดอารี่'},{k:'me',t:'โปรไฟล์'}];
 function setTab(k){
   if(k==='me'){if(S.preview){toast('กำลังดูมุมมองของคนอื่นอยู่ กดกลับมุมมองของฉันก่อน');return;}if(S.uid)openProfile(!S.people[S.uid]);return;}
+  if(k==='diary'&&S.tab!=='diary'){S.dsel=S.today;S.draft=null;}
   S.tab=k;document.body.setAttribute('data-tab',k);drawTabs();
+  if(k==='diary')renderDiary();
   try{window.scrollTo(0,0)}catch(e){}
 }
 function drawTabs(){
@@ -2059,7 +2124,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')softClose()}
 
 setInterval(function(){
   var t=ymd(new Date());
-  if(t!==S.today){if(S.sel===S.today)S.sel=t;S.today=t;}
+  if(t!==S.today){if(S.sel===S.today)S.sel=t;if(S.dsel===S.today)S.dsel=t;S.today=t;}
   renderBoard();renderCal();
 },60000);
 

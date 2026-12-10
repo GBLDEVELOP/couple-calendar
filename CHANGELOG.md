@@ -2,6 +2,15 @@
 
 Format: Version MAJOR.MINOR.yyyymmddhhmm (Bangkok time). Timestamps of 1.0 and 1.1 are approximate.
 
+## Version 1.11.202612101842
+- Diary: unlimited entries per day. Saving no longer replaces the day's entry; each save adds a new entry (with time). Existing single entries stay as they are.
+- Each entry has Edit (update text, mood, or switch private/shared) and Delete (tap twice). The editor clears after every save so you can write another.
+- Today board shows up to 3 newest entries per person, with a "+N" link for the rest. The recent list shows the latest 15 entries across days.
+
+## Version 1.10.202612101838
+- Diary now has its own date, separate from the calendar's selected day: opening the Diary tab always starts on today, so entries land on the Today board. Added previous/next day buttons, a "Today" shortcut, a note when the date is not today, and a "My recent diary entries" list (tap to open).
+- Header on phones: the profile chip always stays on the right, on the same row as the title; System settings is now a round gear icon button (visible only to admins/owner).
+
 ## Version 1.9.202612101822
 - Diary: after saving, the entry appears as a "Saved" card at the top of the Diary page, with a Delete button (tap twice to confirm).
 - Home board: each person's diary for today now shows under their name, before the schedule (tap it to open the Diary page; your private entry shows with a lock icon, only to you).
