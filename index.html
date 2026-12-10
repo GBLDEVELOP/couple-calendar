@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#14233B">
-<meta name="app-version" content="1.11.202612101842">
+<meta name="app-version" content="1.12.202612101902">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
@@ -204,6 +204,10 @@ button.ev:hover{background:var(--paper)}
 .p-diary+.p-diary{margin-top:6px}
 .p-more{font-size:.8rem;color:var(--board-dim);text-align:right;margin-top:2px}
 .entry.editing{border-style:dashed}
+.entry.saved.priv{border-color:#7A4BD8;border-left-color:#7A4BD8;background:color-mix(in srgb,#7A4BD8 8%,transparent)}
+.entry.saved .lk{color:#7A4BD8;font-weight:600}
+.p-priv{display:flex;align-items:center;gap:8px;margin-top:6px;padding:6px 10px;border:1px dashed var(--board-line);border-radius:10px;color:var(--board-dim);font-size:.85rem;cursor:pointer}
+.p-priv b{margin-left:auto;font-weight:600;color:var(--board-ink)}
 .p-diary .pd-m{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;color:var(--board-dim);font-size:.8rem}
 .p-diary p{margin:3px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 textarea,input[type=text],input[type=date],input[type=time]{width:100%;min-height:44px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper)}
@@ -321,7 +325,7 @@ body.glass .card,body.glass #board{-webkit-backdrop-filter:blur(12px);backdrop-f
 .rng{width:100%;accent-color:var(--ink)}
 
 .panel.themed{background:color-mix(in srgb,var(--board) var(--sa,100%),transparent);color:var(--board-ink);border-radius:14px;padding:14px;margin:8px 0;border-bottom:0}
-.entry.themed{background:color-mix(in srgb,var(--card) var(--sa,100%),transparent);color:var(--ink);border-radius:12px;padding:10px 12px;margin:8px 0}
+.entry.themed{--sa:100%;background:var(--card);color:var(--ink);border-radius:12px;padding:10px 12px;margin:8px 0}
 
 .remind{position:fixed;left:12px;right:12px;top:max(12px,env(safe-area-inset-top));z-index:40;display:flex;gap:10px;align-items:center;justify-content:space-between;background:var(--ink);color:var(--paper);border-radius:14px;padding:12px 14px;box-shadow:0 8px 24px rgba(0,0,0,.25);max-width:520px;margin:0 auto}
 .remind button{border:1px solid currentColor;background:transparent;color:inherit;border-radius:999px;padding:4px 14px;min-height:36px;flex:none}
@@ -611,7 +615,7 @@ Object.assign(EN_TXT,{"⚠ ปุ่มนี้ส่งข้อความ�
 Object.assign(EN_TXT,{"โลโก้และไอคอนแอป": "App logo and icon", "ยังไม่มีโลโก้": "No logo yet", "เอาโลโก้ออก": "Remove logo", "ดาวน์โหลดไอคอน 192": "Download icon 192", "ดาวน์โหลดไอคอน 512": "Download icon 512", "สร้างไฟล์ไอคอนไม่สำเร็จ": "Could not create the icon file"});
 Object.assign(EN_TXT,{"เมนู": "Menu", "เมนูการ์ด": "Card menu", "เปลี่ยนพื้นหลังการ์ด": "Change card background"});
 Object.assign(EN_TXT,{"ภาษาที่ใช้พูด / Voice language": "Voice language"});
-Object.assign(EN_TXT,{"เขียนเพิ่ม": "Write another", "กำลังแก้ไข": "Editing", "อัปเดตไดอารี่": "Update diary", "ยกเลิกแก้ไข": "Cancel edit", "แก้ไข": "Edit", "พิมพ์ไดอารี่ก่อน": "Write something first", "ไดอารี่ล่าสุดของฉัน": "My recent diary entries", "นี่ไม่ใช่ไดอารี่ของวันนี้ จึงไม่ขึ้นที่บอร์ดวันนี้": "This isn't today's diary, so it won't show on the Today board.", "บันทึกแล้ว ✓": "Saved ✓", "ส่วนตัว (เฉพาะคุณ)": "Private (only you)", "แชร์ให้เขาเห็น": "Shared with them", "ลบไดอารี่": "Delete diary", "กดอีกครั้งเพื่อลบไดอารี่": "Tap again to delete diary", "ลบไดอารี่แล้ว": "Diary deleted", "ไดอารี่วันนี้": "Today's diary", "กรอกฟอร์มต่อเอง": "Fill in the form myself", "แยกอัตโนมัติไม่ได้ ลองพิมพ์ใหม่ หรือกรอกฟอร์มต่อเอง": "Couldn't parse it. Try rewording, or fill in the form yourself.", "AI ตอบกลับมาในรูปแบบที่อ่านไม่ได้ ลองใหม่อีกครั้ง หรือกรอกฟอร์มต่อเอง": "AI replied in a format that couldn't be read. Try again, or fill in the form yourself."});
+Object.assign(EN_TXT,{"ไดอารี่ส่วนตัว (เห็นคนเดียว)": "Private diary (only you)", "เขียนเพิ่ม": "Write another", "กำลังแก้ไข": "Editing", "อัปเดตไดอารี่": "Update diary", "ยกเลิกแก้ไข": "Cancel edit", "แก้ไข": "Edit", "พิมพ์ไดอารี่ก่อน": "Write something first", "ไดอารี่ล่าสุดของฉัน": "My recent diary entries", "นี่ไม่ใช่ไดอารี่ของวันนี้ จึงไม่ขึ้นที่บอร์ดวันนี้": "This isn't today's diary, so it won't show on the Today board.", "บันทึกแล้ว ✓": "Saved ✓", "ส่วนตัว (เฉพาะคุณ)": "Private (only you)", "แชร์ให้เขาเห็น": "Shared with them", "ลบไดอารี่": "Delete diary", "กดอีกครั้งเพื่อลบไดอารี่": "Tap again to delete diary", "ลบไดอารี่แล้ว": "Diary deleted", "ไดอารี่วันนี้": "Today's diary", "กรอกฟอร์มต่อเอง": "Fill in the form myself", "แยกอัตโนมัติไม่ได้ ลองพิมพ์ใหม่ หรือกรอกฟอร์มต่อเอง": "Couldn't parse it. Try rewording, or fill in the form yourself.", "AI ตอบกลับมาในรูปแบบที่อ่านไม่ได้ ลองใหม่อีกครั้ง หรือกรอกฟอร์มต่อเอง": "AI replied in a format that couldn't be read. Try again, or fill in the form yourself."});
 Object.assign(EN_TXT,{"ผู้ให้บริการไม่ตอบใน 30 วินาที ตรวจอินเทอร์เน็ตแล้วลองใหม่": "The provider did not answer within 30 seconds. Check your internet and try again", "ต่อผู้ให้บริการ AI ไม่ได้หรือตอบช้าเกินไป ลองใหม่หรือเปลี่ยนผู้ให้บริการ": "Could not reach the AI provider or it answered too slowly. Try again or switch provider"});
 Object.assign(EN_TXT,{"ดูในมุมมองคนอื่น": "View as someone else"});
 Object.assign(EN_TXT,{"จัดการระบบ": "System admin", "บัญชีนี้ใช้ตั้งค่าระบบและเชิญสมาชิกเท่านั้น ไม่มีตารางหรือไดอารี่ และเปิดดูข้อมูลของคนอื่นไม่ได้": "This account is only for system settings and inviting members. It has no schedule or diary and cannot view other people's data", "บัญชีจัดการระบบ": "System admin account", "ตั้งค่าระบบและสมาชิก": "System settings and members", "คนที่เคยเข้าสู่ระบบ": "People who have signed in", "ยังไม่มี": "None yet", "ดูรายชื่อคนที่เคยเข้าสู่ระบบได้ที่หน้าหลักของบัญชีนี้": "See who has signed in on this account's main page"});
@@ -835,18 +839,20 @@ function openCardMenu(){
     h('button',{type:'button',class:'btn',onclick:function(){closeSheet();openViewAs()}},'ดูในมุมมองคนอื่น')));
 }
 function todayDiary(uid){
-  var list=entriesOf(uid,S.today,uid===S.uid);
-  if(!list.length)return null;
+  var list=entriesOf(uid,S.today,false);
+  var pn=(uid===S.uid&&!S.preview)?Object.keys(S.priv||{}).filter(function(k){return dayOf(k)===S.today&&hasD(S.priv[k])}).length:0;
+  if(!list.length&&!pn)return null;
   var show=list.slice(0,3);
   var open=function(){S.dsel=S.today;S.draft=null;renderAll();setTab('diary')};
   var wrap=h('div',{class:'p-diaries'});
   show.forEach(function(e,i){
     var d=e.d;
     wrap.append(h('div',{class:'p-diary',role:'button',tabindex:'0',onclick:open},
-      h('div',{class:'pd-m'},i===0?h('span',null,'ไดอารี่วันนี้'):null,d.at?h('span',null,hhmm(d.at)):null,d.mood?h('span',null,String(d.mood).slice(0,20)):null,e.priv?h('span',{'aria-label':'ส่วนตัว (เฉพาะคุณ)'},'🔒'):null),
+      h('div',{class:'pd-m'},i===0?h('span',null,'ไดอารี่วันนี้'):null,d.at?h('span',null,hhmm(d.at)):null,d.mood?h('span',null,String(d.mood).slice(0,20)):null),
       d.text?h('p',null,String(d.text)):null));
   });
   if(list.length>show.length)wrap.append(h('div',{class:'p-more'},'+'+(list.length-show.length)+' ›'));
+  if(pn)wrap.append(h('div',{class:'p-priv',role:'button',tabindex:'0',onclick:open},h('span',null,'🔒'),h('span',null,'ไดอารี่ส่วนตัว (เห็นคนเดียว)'),h('b',null,String(pn))));
   return wrap;
 }
 function panel(uid){
@@ -1047,8 +1053,8 @@ function myEntryCard(e){
   }},'ลบไดอารี่'):null;
   var ed=can?h('button',{type:'button',class:'btn small',onclick:function(){startEdit(e)}},'แก้ไข'):null;
   var fresh=S.justSaved===e.id,editing=S.draft&&S.draft.id===e.id;
-  return h('div',{class:'entry saved'+(fresh?' fresh':'')+(editing?' editing':''),style:'--pc:'+colorOf(S.uid)},
-    h('div',{class:'m'},h('span',{class:'ok'},'บันทึกแล้ว ✓'),d.at?h('span',null,hhmm(d.at)):null,d.mood?h('span',null,String(d.mood).slice(0,20)):null,h('span',null,e.priv?'ส่วนตัว (เฉพาะคุณ)':'แชร์ให้เขาเห็น')),
+  return h('div',{class:'entry saved'+(e.priv?' priv':'')+(fresh?' fresh':'')+(editing?' editing':''),style:'--pc:'+colorOf(S.uid)},
+    h('div',{class:'m'},h('span',{class:'ok'},'บันทึกแล้ว ✓'),d.at?h('span',null,hhmm(d.at)):null,d.mood?h('span',null,String(d.mood).slice(0,20)):null,e.priv?h('span',{class:'lk'},'🔒'):null,h('span',{class:e.priv?'lk':null},e.priv?'ส่วนตัว (เฉพาะคุณ)':'แชร์ให้เขาเห็น')),
     d.text?h('p',null,String(d.text)):null,
     can?h('div',{class:'row-actions'},ed,del):null);
 }
@@ -1071,7 +1077,7 @@ function renderDiary(){
     var tu=themeAttrs(u);
     entriesOf(u,S.dsel,false).forEach(function(e){
       seen=true;var d=e.d;
-      var en=h('div',{class:'entry'+(tu?' themed':''),style:'--pc:'+colorOf(u)+(tu&&tu.transp?';--sa:'+(100-tu.transp)+'%':'')},h('div',{class:'m'},nameOf(u)+(d.mood?' · '+String(d.mood).slice(0,20):'')+(d.at?' · '+hhmm(d.at):'')),d.text?h('p',null,String(d.text)):null);
+      var en=h('div',{class:'entry'+(tu?' themed':''),style:'--pc:'+colorOf(u)},h('div',{class:'m'},nameOf(u)+(d.mood?' · '+String(d.mood).slice(0,20):'')+(d.at?' · '+hhmm(d.at):'')),d.text?h('p',null,String(d.text)):null);
       if(tu&&tu.palette)en.setAttribute('data-palette',tu.palette);
       kids.push(en);
     });
@@ -1411,7 +1417,7 @@ function openProfile(first){
     h('div',{class:'field'},h('span',{class:'lab'},'บัญชีและตัวช่วย AI'),
       h('div',{class:'row-actions'},aiBtn(),S.preview?null:h('button',{type:'button',class:'btn small',onclick:function(){closeSheet();openViewAs()}},'ดูในมุมมองคนอื่น'),h('button',{type:'button',class:'btn small',onclick:function(){var P=window.platform;if(P&&P.signOut)P.signOut().then(function(){location.reload()})}},'ออกจากระบบ'))));
   }
-  if(!first)body.append(h('p',{class:'muted',style:'text-align:center;font-size:.78rem'},'Version 1.11.202612101842'));
+  if(!first)body.append(h('p',{class:'muted',style:'text-align:center;font-size:.78rem'},'Version 1.12.202612101902'));
   body.append(err,actions);
   openSheet(first?'ยินดีต้อนรับ':'โปรไฟล์ของฉัน',body);
 }
