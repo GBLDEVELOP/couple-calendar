@@ -2,6 +2,14 @@
 
 Format: Version MAJOR.MINOR.yyyymmddhhmm (Bangkok time). Timestamps of 1.0 and 1.1 are approximate.
 
+## Version 1.9.202612101822
+- Diary: after saving, the entry appears as a "Saved" card at the top of the Diary page, with a Delete button (tap twice to confirm).
+- Home board: each person's diary for today now shows under their name, before the schedule (tap it to open the Diary page; your private entry shows with a lock icon, only to you).
+- Header on phones: app title stays on one line and the profile name is no longer cut off.
+- Removed the hint line "Tap your name at the top right..." under the cards.
+- Card transparency slider now goes up to 100% (was 70%).
+- AI parsing: fixed replies in array or wrapped form being ignored (form stayed empty); errors from the AI provider are now shown in the sheet with a "Fill in the form myself" button; import also accepts wrapped replies.
+
 ## Version 1.8.202612072009
 - Fixed date and time fields overflowing the screen on iPhone/iPad Safari (new-entry form and import form).
 
